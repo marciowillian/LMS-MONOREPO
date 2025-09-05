@@ -1,0 +1,37 @@
+<div class="register-container">
+  <div class="card">
+    <h2>Registro de Estudante</h2>
+    <form (ngSubmit)="register()">
+      <div class="form-group">
+        <label for="primeiroNome">Primeiro Nome:</label>
+        <input type="text" id="primeiroNome" name="primeiroNome" [(ngModel)]="estudante.primeiroNome" class="form-control" required>
+      </div>
+      <div class="form-group">
+        <label for="ultimoNome">Último Nome:</label>
+        <input type="text" id="ultimoNome" name="ultimoNome" [(ngModel)]="estudante.ultimoNome" class="form-control" required>
+      </div>
+      <div class="form-group">
+        <label for="dataNascimento">Data de Nascimento:</label>
+        <input type="date" id="dataNascimento" name="dataNascimento" [(ngModel)]="estudante.dataNascimento" class="form-control" required>
+      </div>
+      <div class="form-group">
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" [(ngModel)]="estudante.email" class="form-control" required>
+      </div>
+      <div class="form-group">
+        <label for="telefone">Telefone:</label>
+        <input type="text" id="telefone" name="telefone" [(ngModel)]="estudante.telefone" class="form-control" required>
+      </div>
+      <button type="submit" class="btn btn-primary">Registrar</button>
+    </form>
+    <div *ngIf="successMessage" class="alert alert-success mt-2">
+      {{ successMessage }}
+    </div>
+    <div *ngIf="errorMessage" class="alert alert-error mt-2">
+      {{ errorMessage }}
+    </div>
+    <p class="mt-2 text-center">
+      Já tem uma conta? <a routerLink="/login">Faça login aqui</a>
+    </p>
+  </div>
+</div>

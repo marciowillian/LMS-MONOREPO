@@ -1,0 +1,49 @@
+<div class="matricula-container">
+  <div class="card">
+    <h2>Minhas Matrículas</h2>
+
+    <div *ngIf="successMessage" class="alert alert-success mt-2">
+      {{ successMessage }}
+    </div>
+    <div *ngIf="errorMessage" class="alert alert-error mt-2">
+      {{ errorMessage }}
+    </div>
+
+    <h3>Matricular em um Novo Curso</h3>
+    <form (ngSubmit)="matricularCurso()">
+      <div class="form-group">
+        <label for="curso">Selecionar Curso:</label>
+        <select id="curso" name="curso" [(ngModel)]="selectedCursoId" class="form-control" required>
+          <option [ngValue]="null" disabled>-- Selecione um Curso --</option>
+          <option *ngFor="let curso of cursosDisponiveis" [ngValue]="curso.id">{{ curso.nome }}</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-primary">Matricular</button>
+    </form>
+  </div>
+
+  <div class="card mt-2">
+    <h3>Cursos Matriculados</h3>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>ID da Matrícula</th>
+          <th>Curso</th>
+          <th>Data da Matrícula</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let matricula of minhasMatriculas">
+          <td>{{ matricula.id }}</td>
+          <td>{{ matricula.cursoNome }}</td>
+          <td>{{ matricula.dataMatricula }}</td>
+          <td>
+            <button class="btn btn-danger btn-sm" (click)="cancelarMatricula(matricula.id!)">Cancelar Matrícula</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <p *ngIf="minhasMatriculas.length === 0">Você não está matriculado em nenhum curso.</p>
+  </div>
+</div>

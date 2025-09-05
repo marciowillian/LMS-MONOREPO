@@ -1,0 +1,77 @@
+<div class="tarefas-container">
+  <div class="card">
+    <h2>Registro de Tarefas</h2>
+
+    <div *ngIf="successMessage" class="alert alert-success mt-2">
+      {{ successMessage }}
+    </div>
+    <div *ngIf="errorMessage" class="alert alert-error mt-2">
+      {{ errorMessage }}
+    </div>
+
+    <h3>{{ selectedTarefa ? 'Editar Tarefa' : 'Adicionar Nova Tarefa' }}</h3>
+    <form (ngSubmit)="selectedTarefa ? updateTarefa() : addTarefa()">
+      <div class="form-group">
+        <label for="data">Data:</label>
+        <input type="date" id="data" name="data" [(ngModel)]="novaTarefa.data" (change)="onDateChange()" class="form-control" required>
+      </div>
+      <div class="form-group">
+        <label for="curso">Curso:</label>
+        <select id="curso" name="curso" [(ngModel)]="novaTarefa.cursoId" class="form-control" required>
+          <option [ngValue]="0" disabled>-- Selecione um Curso --</option>
+          <option *ngFor="let curso of cursosMatriculados" [ngValue]="curso.id">{{ curso.nome }}</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="categoria">Categoria:</label>
+        <select id="categoria" name="categoria" [(ngModel)]="novaTarefa.categoriaId" class="form-control" required>
+          <option [ngValue]="0" disabled>-- Selecione uma Categoria --</option>
+          <option *ngFor="let categoria of categoriasTarefa" [ngValue]="categoria.id">{{ categoria.nome }}</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="descricao">Descrição:</label>
+        <textarea id="descricao" name="descricao" [(ngModel)]="novaTarefa.descricao" class="form-control" required></textarea>
+      </div>
+      <div class="form-group">
+        <label for="tempoGasto">Tempo Gasto (HH:MM):</label>
+        <input type="text" id="tempoGasto" name="tempoGasto" [(ngModel)]="novaTarefa.tempoGasto" class="form-control" pattern="^([0-1]?[0-9]|2[0-3]):[0-5][0-9]$" placeholder="Ex: 01:30" required>
+        <small class="form-text text-muted">Formato: HH:MM (incrementos de 30 em 30 minutos, ex: 00:30, 01:00, 01:30)</small>
+      </div>
+      <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary">{{ selectedTarefa ? 'Atualizar Tarefa' : 'Adicionar Tarefa' }}</button>
+        <button type="button" class="btn btn-secondary" *ngIf="selectedTarefa" (click)="cancelEdit()">Cancelar</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="card mt-2">
+    <h3>Tarefas Registradas em {{ novaTarefa.data }}</h3>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Curso</th>
+          <th>Categoria</th>
+          <th>Descrição</th>
+          <th>Tempo Gasto</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let tarefa of tarefasDoDia">
+          <td>{{ tarefa.id }}</td>
+          <td>{{ tarefa.cursoNome }}</td>
+          <td>{{ tarefa.categoriaNome }}</td>
+          <td>{{ tarefa.descricao }}</td>
+          <td>{{ tarefa.tempoGasto }}</td>
+          <td>
+            <button class="btn btn-secondary btn-sm mr-2" (click)="editTarefa(tarefa)">Editar</button>
+            <button class="btn btn-danger btn-sm" (click)="deleteTarefa(tarefa.id!)">Remover</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <p *ngIf="tarefasDoDia.length === 0">Nenhuma tarefa registrada para esta data.</p>
+  </div>
+</div>
